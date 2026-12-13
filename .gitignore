@@ -1,0 +1,7 @@
+target/
+.idea/
+*.log
+.env
+application-local.propertiessrc/main/resources/application.properties
+
+**/application.properties

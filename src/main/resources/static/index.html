@@ -1,0 +1,656 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PlacementPrep | Campus Interview Experience &amp; Preparation Platform</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+    <!-- Top Navigation Bar -->
+    <header class="navbar">
+        <div class="nav-container">
+            <a href="#dashboard" class="brand" data-nav="dashboard">
+                <span class="brand-icon" aria-hidden="true">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M22 10v6M2 10l10-5 10 5-10 5z"/>
+                        <path d="M6 12v5c3 3 9 3 12 0v-5"/>
+                    </svg>
+                </span>
+                <span class="brand-text">Placement<span>Prep</span></span>
+            </a>
+
+            <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation menu" aria-expanded="false">
+                <span></span><span></span><span></span>
+            </button>
+
+            <nav class="nav-links" id="navLinks">
+                <a href="#dashboard" class="nav-link active" data-route="dashboard">Dashboard</a>
+                <a href="#experiences" class="nav-link" data-route="experiences">Companies &amp; Experiences</a>
+                <a href="#share" class="nav-link" data-route="share">Share Experience</a>
+                <a href="#questions" class="nav-link" data-route="questions">Question Bank</a>
+                <a href="#bookmarks" class="nav-link" data-route="bookmarks">Bookmarks</a>
+                <a href="#admin" class="nav-link hidden" id="adminNavLink" data-route="admin">Admin Panel</a>
+            </nav>
+
+            <div class="nav-actions" id="navAuthActions">
+                <!-- Dynamically populated by app.js -->
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content Container -->
+    <main class="main-wrapper">
+
+        <!-- ==================== 1. DASHBOARD VIEW ==================== -->
+        <section id="view-dashboard" class="page-view active">
+            <div class="hero-banner">
+                <div class="hero-content">
+                    <span class="hero-badge">Campus Placement Hub</span>
+                    <h1 id="heroGreeting">Ace Your Next Campus Interview</h1>
+                    <p>Learn from real interview experiences shared by placed seniors, explore company-specific rounds, and master core CS &amp; coding questions.</p>
+                    <div class="hero-actions">
+                        <button class="btn btn-light" onclick="navigateTo('experiences')">Explore Experiences</button>
+                        <button class="btn btn-outline-light" onclick="navigateTo('share')">Share Your Experience</button>
+                    </div>
+                </div>
+                <div class="hero-illustration" aria-hidden="true">
+                    <div class="hero-mini-card">
+                        <div class="mini-dot"></div>
+                        <div>
+                            <strong>Real Campus Stories</strong>
+                            <span>Technical, Coding &amp; HR Rounds</span>
+                        </div>
+                    </div>
+                    <div class="hero-mini-card">
+                        <div class="mini-dot blue"></div>
+                        <div>
+                            <strong>7 Core Question Banks</strong>
+                            <span>Java, Python, DBMS, OS, CN, DSA, HR</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Dashboard Stat Cards -->
+            <div class="stats-grid" id="dashboardStatsGrid">
+                <div class="stat-card">
+                    <div class="stat-icon navy">
+                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+                    </div>
+                    <div class="stat-info">
+                        <span class="stat-label">Total Experiences</span>
+                        <h3 class="stat-value" id="statTotalExperiences">0</h3>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon blue">
+                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
+                    </div>
+                    <div class="stat-info">
+                        <span class="stat-label">Available Companies</span>
+                        <h3 class="stat-value" id="statTotalCompanies">0</h3>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon sky">
+                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+                    </div>
+                    <div class="stat-info">
+                        <span class="stat-label">Question Bank</span>
+                        <h3 class="stat-value" id="statTotalQuestions">0</h3>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon indigo">
+                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+                    </div>
+                    <div class="stat-info">
+                        <span class="stat-label">My Bookmarks</span>
+                        <h3 class="stat-value" id="statMyBookmarks">0</h3>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Available Companies Strip -->
+            <div class="section-block">
+                <div class="section-header">
+                    <div>
+                        <h2>Available Companies</h2>
+                        <p class="section-subtitle">Click a company to explore its interview process and student stories</p>
+                    </div>
+                    <button class="btn btn-text" onclick="navigateTo('experiences')">View All Companies &rarr;</button>
+                </div>
+                <div class="company-chip-grid" id="dashboardCompaniesGrid"></div>
+            </div>
+
+            <!-- Recently Shared Experiences -->
+            <div class="section-block">
+                <div class="section-header">
+                    <div>
+                        <h2>Recently Shared Experiences</h2>
+                        <p class="section-subtitle">Latest campus interview rounds submitted by students</p>
+                    </div>
+                    <button class="btn btn-text" onclick="navigateTo('experiences')">Browse All &rarr;</button>
+                </div>
+                <div class="card-grid" id="dashboardRecentGrid"></div>
+            </div>
+
+            <!-- Bookmarked Preview -->
+            <div class="section-block">
+                <div class="section-header">
+                    <div>
+                        <h2>Your Bookmarked Experiences</h2>
+                        <p class="section-subtitle">Quick access to experiences you saved for revision</p>
+                    </div>
+                    <button class="btn btn-text" onclick="navigateTo('bookmarks')">Open Bookmarks &rarr;</button>
+                </div>
+                <div class="card-grid" id="dashboardBookmarksGrid"></div>
+            </div>
+        </section>
+
+        <!-- ==================== 2. COMPANY-WISE EXPERIENCES VIEW ==================== -->
+        <section id="view-experiences" class="page-view">
+            <div class="page-title-bar">
+                <div>
+                    <h1>Company-Wise Interview Experiences</h1>
+                    <p>Search by company, filter by job role, difficulty level, or final outcome.</p>
+                </div>
+                <button class="btn btn-primary" onclick="navigateTo('share')">+ Share Experience</button>
+            </div>
+
+            <!-- Filter Bar -->
+            <div class="filter-panel">
+                <div class="filter-group grow">
+                    <label for="filterCompanyInput">Company Name</label>
+                    <input type="text" id="filterCompanyInput" placeholder="e.g., TCS, Amazon, Infosys, Google...">
+                </div>
+                <div class="filter-group grow">
+                    <label for="filterRoleInput">Job Role</label>
+                    <input type="text" id="filterRoleInput" placeholder="e.g., SDE, Software Engineer, Analyst...">
+                </div>
+                <div class="filter-group">
+                    <label for="filterDifficultySelect">Difficulty</label>
+                    <select id="filterDifficultySelect">
+                        <option value="">All Levels</option>
+                        <option value="EASY">Easy</option>
+                        <option value="MEDIUM">Medium</option>
+                        <option value="HARD">Hard</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label for="filterResultSelect">Result</label>
+                    <select id="filterResultSelect">
+                        <option value="">All Results</option>
+                        <option value="SELECTED">Selected</option>
+                        <option value="REJECTED">Rejected</option>
+                        <option value="PENDING">Pending</option>
+                    </select>
+                </div>
+                <div class="filter-actions">
+                    <button class="btn btn-primary" id="applyFiltersBtn">Search</button>
+                    <button class="btn btn-secondary" id="resetFiltersBtn">Reset</button>
+                </div>
+            </div>
+
+            <!-- Selected Company Info Banner (hidden until a company is selected) -->
+            <div class="selected-company-banner hidden" id="selectedCompanyBanner"></div>
+
+            <!-- Company Directory Pills -->
+            <div class="section-block compact">
+                <h3 class="mini-heading">Filter by Company Directory</h3>
+                <div class="company-filter-pills" id="companyFilterPills"></div>
+            </div>
+
+            <!-- Experience Results Grid -->
+            <div class="results-meta" id="experiencesResultsMeta"></div>
+            <div class="card-grid" id="experiencesListGrid"></div>
+        </section>
+
+        <!-- ==================== 3. SHARE INTERVIEW EXPERIENCE VIEW ==================== -->
+        <section id="view-share" class="page-view">
+            <div class="page-title-bar">
+                <div>
+                    <h1>Share Your Interview Experience</h1>
+                    <p>Help fellow engineering students prepare better by documenting your interview rounds and questions.</p>
+                </div>
+            </div>
+
+            <div class="form-card">
+                <form id="shareExperienceForm" novalidate>
+                    <div class="form-section-title">Company &amp; Role Details</div>
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="expCompanySelect">Select Company *</label>
+                            <select id="expCompanySelect">
+                                <option value="">-- Choose an existing company --</option>
+                                <option value="__OTHER__">+ Other (Enter new company name)</option>
+                            </select>
+                            <small class="field-hint">Select from listed companies or choose "Other" to add one.</small>
+                        </div>
+
+                        <div class="form-group hidden" id="expNewCompanyGroup">
+                            <label for="expNewCompanyInput">New Company Name *</label>
+                            <input type="text" id="expNewCompanyInput" placeholder="e.g., Zoho, Goldman Sachs, Atlassian">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="expJobRole">Job Role *</label>
+                            <input type="text" id="expJobRole" placeholder="e.g., Software Development Engineer (SDE-1)" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="expInterviewDate">Interview Date *</label>
+                            <input type="date" id="expInterviewDate" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="expNumRounds">Number of Interview Rounds *</label>
+                            <input type="number" id="expNumRounds" min="1" max="15" value="3" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="expDifficulty">Difficulty Level *</label>
+                            <select id="expDifficulty" required>
+                                <option value="EASY">Easy</option>
+                                <option value="MEDIUM" selected>Medium</option>
+                                <option value="HARD">Hard</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="expFinalResult">Final Result *</label>
+                            <select id="expFinalResult" required>
+                                <option value="SELECTED">Selected</option>
+                                <option value="REJECTED">Rejected</option>
+                                <option value="PENDING">Pending</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-section-title">Questions Asked</div>
+                    <div class="form-grid single-col">
+                        <div class="form-group">
+                            <label for="expTechnicalQuestions">Technical Questions Asked</label>
+                            <textarea id="expTechnicalQuestions" rows="3" placeholder="e.g., Explain OOP pillars, ACID properties in DBMS, JVM memory architecture, REST vs SOAP..."></textarea>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="expCodingQuestions">Coding Questions Asked</label>
+                            <textarea id="expCodingQuestions" rows="3" placeholder="e.g., 1) Two Sum problem 2) Detect cycle in a linked list 3) SQL query for 2nd highest salary..."></textarea>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="expHrQuestions">HR Questions Asked</label>
+                            <textarea id="expHrQuestions" rows="2" placeholder="e.g., Tell me about yourself, why this company, strengths/weaknesses, relocation willingness..."></textarea>
+                        </div>
+                    </div>
+
+                    <div class="form-section-title">Experience &amp; Advice</div>
+                    <div class="form-grid single-col">
+                        <div class="form-group">
+                            <label for="expDescription">Interview Experience Description *</label>
+                            <textarea id="expDescription" rows="4" placeholder="Describe each round in detail (Online Assessment, Technical Round 1, Managerial, HR)..." required></textarea>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="expTips">Preparation Tips</label>
+                            <textarea id="expTips" rows="3" placeholder="Share resources, topics to focus on, or advice for juniors..."></textarea>
+                        </div>
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="button" class="btn btn-secondary" onclick="navigateTo('experiences')">Cancel</button>
+                        <button type="submit" class="btn btn-primary" id="submitExperienceBtn">Publish Interview Experience</button>
+                    </div>
+                </form>
+            </div>
+        </section>
+
+        <!-- ==================== 4. INTERVIEW QUESTION BANK VIEW ==================== -->
+        <section id="view-questions" class="page-view">
+            <div class="page-title-bar">
+                <div>
+                    <h1>Interview Question Bank</h1>
+                    <p>Topic-wise frequently asked questions across core computer science, coding, and HR rounds.</p>
+                </div>
+                <button class="btn btn-primary" id="openAddQuestionBtn">+ Contribute Question</button>
+            </div>
+
+            <!-- 7 Category Tabs -->
+            <div class="category-tabs" id="questionCategoryTabs">
+                <button class="cat-tab active" data-category="JAVA">Java <span class="tab-count" id="qCount-JAVA">0</span></button>
+                <button class="cat-tab" data-category="PYTHON">Python <span class="tab-count" id="qCount-PYTHON">0</span></button>
+                <button class="cat-tab" data-category="DBMS">DBMS <span class="tab-count" id="qCount-DBMS">0</span></button>
+                <button class="cat-tab" data-category="OS">Operating Systems <span class="tab-count" id="qCount-OS">0</span></button>
+                <button class="cat-tab" data-category="CN">Computer Networks <span class="tab-count" id="qCount-CN">0</span></button>
+                <button class="cat-tab" data-category="DSA">DSA <span class="tab-count" id="qCount-DSA">0</span></button>
+                <button class="cat-tab" data-category="HR">HR Interview <span class="tab-count" id="qCount-HR">0</span></button>
+            </div>
+
+            <div class="filter-panel compact">
+                <div class="filter-group grow">
+                    <label for="questionSearchInput">Search Question or Company Tag</label>
+                    <input type="text" id="questionSearchInput" placeholder="Search keyword e.g., polymorphism, normalization, deadlock...">
+                </div>
+                <div class="filter-group">
+                    <label for="questionDifficultyFilter">Difficulty</label>
+                    <select id="questionDifficultyFilter">
+                        <option value="">All Levels</option>
+                        <option value="EASY">Easy</option>
+                        <option value="MEDIUM">Medium</option>
+                        <option value="HARD">Hard</option>
+                    </select>
+                </div>
+                <div class="filter-actions">
+                    <button class="btn btn-primary" id="searchQuestionsBtn">Filter</button>
+                </div>
+            </div>
+
+            <div class="questions-list" id="questionsListContainer"></div>
+        </section>
+
+        <!-- ==================== 5. BOOKMARKS VIEW ==================== -->
+        <section id="view-bookmarks" class="page-view">
+            <div class="page-title-bar">
+                <div>
+                    <h1>Saved Bookmarks</h1>
+                    <p>Review the interview experiences you bookmarked for focused company preparation.</p>
+                </div>
+                <button class="btn btn-secondary" onclick="navigateTo('experiences')">Discover More</button>
+            </div>
+            <div class="card-grid" id="bookmarksListGrid"></div>
+        </section>
+
+        <!-- ==================== 6. STUDENT PROFILE VIEW ==================== -->
+        <section id="view-profile" class="page-view">
+            <div class="page-title-bar">
+                <div>
+                    <h1>My Student Profile</h1>
+                    <p>Manage your academic details and review your submitted interview experiences.</p>
+                </div>
+            </div>
+
+            <div class="profile-layout">
+                <div class="form-card">
+                    <div class="profile-header-badge">
+                        <div class="avatar-lg" id="profileAvatarInitials">ST</div>
+                        <div>
+                            <h2 id="profileDisplayName">Student Name</h2>
+                            <p id="profileDisplayEmail">student@college.edu</p>
+                            <span class="pill pill-role" id="profileRoleBadge">STUDENT</span>
+                        </div>
+                    </div>
+
+                    <form id="profileUpdateForm">
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label for="profFullName">Full Name *</label>
+                                <input type="text" id="profFullName" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="profCollege">College / University</label>
+                                <input type="text" id="profCollege">
+                            </div>
+                            <div class="form-group">
+                                <label for="profBranch">Branch / Department</label>
+                                <input type="text" id="profBranch">
+                            </div>
+                            <div class="form-group">
+                                <label for="profGradYear">Graduation Year</label>
+                                <input type="number" id="profGradYear" min="2015" max="2035">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="profBio">Bio / Target Roles</label>
+                            <textarea id="profBio" rows="3" placeholder="Tell others about your preparation goals or target companies..."></textarea>
+                        </div>
+                        <div class="form-actions">
+                            <button type="submit" class="btn btn-primary">Save Profile Changes</button>
+                        </div>
+                    </form>
+                </div>
+
+                <div class="form-card">
+                    <h3>My Shared Experiences</h3>
+                    <p class="section-subtitle">Interview experiences you contributed to PlacementPrep</p>
+                    <div id="mySharedExperiencesList" class="my-shared-list"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 7. ADMIN DASHBOARD VIEW ==================== -->
+        <section id="view-admin" class="page-view">
+            <div class="page-title-bar">
+                <div>
+                    <h1>Administrator Dashboard</h1>
+                    <p>Monitor registered students, moderate submitted experiences, and manage companies.</p>
+                </div>
+            </div>
+
+            <div class="stats-grid" id="adminStatsGrid">
+                <div class="stat-card">
+                    <div class="stat-info">
+                        <span class="stat-label">Registered Students</span>
+                        <h3 class="stat-value" id="adminStatStudents">0</h3>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-info">
+                        <span class="stat-label">Total Experiences</span>
+                        <h3 class="stat-value" id="adminStatExperiences">0</h3>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-info">
+                        <span class="stat-label">Companies Listed</span>
+                        <h3 class="stat-value" id="adminStatCompanies">0</h3>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-info">
+                        <span class="stat-label">Feedback Entries</span>
+                        <h3 class="stat-value" id="adminStatFeedback">0</h3>
+                    </div>
+                </div>
+            </div>
+
+            <div class="category-tabs" id="adminTabs">
+                <button class="cat-tab active" data-admin-tab="students">Registered Students</button>
+                <button class="cat-tab" data-admin-tab="experiences">Moderate Experiences</button>
+                <button class="cat-tab" data-admin-tab="companies">Manage Companies</button>
+                <button class="cat-tab" data-admin-tab="feedback">Moderate Feedback</button>
+            </div>
+
+            <div id="adminTabContent" class="admin-panel"></div>
+        </section>
+
+        <!-- ==================== 8. LOGIN VIEW ==================== -->
+        <section id="view-login" class="page-view">
+            <div class="auth-wrapper">
+                <div class="auth-card">
+                    <div class="auth-header">
+                        <h2>Welcome Back</h2>
+                        <p>Sign in to share experiences, bookmark stories, and track your prep.</p>
+                    </div>
+                    <form id="loginForm">
+                        <div class="form-group">
+                            <label for="loginEmail">Email Address</label>
+                            <input type="email" id="loginEmail" placeholder="you@college.edu" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="loginPassword">Password</label>
+                            <input type="password" id="loginPassword" placeholder="Enter your password" required>
+                        </div>
+                        <button type="submit" class="btn btn-primary btn-block">Sign In</button>
+                    </form>
+
+                    <div class="demo-credentials">
+                        <strong>Quick Demo Accounts (for Evaluation):</strong>
+                        <div class="demo-btns">
+                            <button type="button" class="btn btn-sm btn-secondary" onclick="fillDemoLogin('aarav.sharma@college.edu', 'student123')">Fill Student Demo</button>
+                            <button type="button" class="btn btn-sm btn-secondary" onclick="fillDemoLogin('admin@placementprep.com', 'admin123')">Fill Admin Demo</button>
+                        </div>
+                    </div>
+
+                    <p class="auth-footer">Don't have an account? <a href="#register" onclick="navigateTo('register'); return false;">Register as Student</a></p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 9. REGISTER VIEW ==================== -->
+        <section id="view-register" class="page-view">
+            <div class="auth-wrapper">
+                <div class="auth-card wide">
+                    <div class="auth-header">
+                        <h2>Create Student Account</h2>
+                        <p>Join PlacementPrep to learn from peers and share your campus placement journey.</p>
+                    </div>
+                    <form id="registerForm">
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label for="regFullName">Full Name *</label>
+                                <input type="text" id="regFullName" placeholder="e.g., Priya Nair" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="regEmail">College / Personal Email *</label>
+                                <input type="email" id="regEmail" placeholder="priya@college.edu" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="regPassword">Password (min 6 chars) *</label>
+                                <input type="password" id="regPassword" minlength="6" placeholder="Create a secure password" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="regGradYear">Graduation Year *</label>
+                                <input type="number" id="regGradYear" min="2015" max="2035" value="2026" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="regCollege">College Name *</label>
+                                <input type="text" id="regCollege" placeholder="e.g., NIT Trichy / RVCE Bangalore" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="regBranch">Branch / Department *</label>
+                                <input type="text" id="regBranch" placeholder="e.g., Computer Science & Engineering" required>
+                            </div>
+                        </div>
+                        <button type="submit" class="btn btn-primary btn-block">Create Account</button>
+                    </form>
+                    <p class="auth-footer">Already registered? <a href="#login" onclick="navigateTo('login'); return false;">Sign In</a></p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ==================== MODAL: EXPERIENCE DETAIL & FEEDBACK ==================== -->
+    <div class="modal-overlay hidden" id="experienceDetailModal" role="dialog" aria-modal="true">
+        <div class="modal-card modal-lg">
+            <button class="modal-close" id="closeExperienceModal" aria-label="Close modal">&times;</button>
+            <div id="experienceModalBody"></div>
+        </div>
+    </div>
+
+    <!-- ==================== MODAL: ADD QUESTION ==================== -->
+    <div class="modal-overlay hidden" id="addQuestionModal" role="dialog" aria-modal="true">
+        <div class="modal-card">
+            <button class="modal-close" id="closeAddQuestionModal" aria-label="Close modal">&times;</button>
+            <h2 class="modal-title">Contribute Interview Question</h2>
+            <form id="addQuestionForm">
+                <div class="form-group">
+                    <label for="qCategory">Subject Category *</label>
+                    <select id="qCategory" required>
+                        <option value="JAVA">Java</option>
+                        <option value="PYTHON">Python</option>
+                        <option value="DBMS">DBMS</option>
+                        <option value="OS">Operating Systems</option>
+                        <option value="CN">Computer Networks</option>
+                        <option value="DSA">Data Structures &amp; Algorithms</option>
+                        <option value="HR">HR Interview</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="qDifficulty">Difficulty *</label>
+                    <select id="qDifficulty" required>
+                        <option value="EASY">Easy</option>
+                        <option value="MEDIUM" selected>Medium</option>
+                        <option value="HARD">Hard</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="qCompanyTag">Company Tag (Optional)</label>
+                    <input type="text" id="qCompanyTag" placeholder="e.g., Amazon, TCS, Infosys">
+                </div>
+                <div class="form-group">
+                    <label for="qText">Question *</label>
+                    <textarea id="qText" rows="3" placeholder="Enter the interview question clearly..." required></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="qAnswerHint">Answer / Key Talking Points</label>
+                    <textarea id="qAnswerHint" rows="3" placeholder="Share a concise explanation or approach..."></textarea>
+                </div>
+                <div class="form-actions">
+                    <button type="button" class="btn btn-secondary" id="cancelAddQuestionBtn">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Save Question</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ==================== MODAL: ADMIN COMPANY FORM ==================== -->
+    <div class="modal-overlay hidden" id="companyFormModal" role="dialog" aria-modal="true">
+        <div class="modal-card">
+            <button class="modal-close" id="closeCompanyFormModal" aria-label="Close modal">&times;</button>
+            <h2 class="modal-title" id="companyModalTitle">Add Company</h2>
+            <form id="adminCompanyForm">
+                <input type="hidden" id="editCompanyId">
+                <div class="form-group">
+                    <label for="compName">Company Name *</label>
+                    <input type="text" id="compName" required>
+                </div>
+                <div class="form-group">
+                    <label for="compIndustry">Industry</label>
+                    <input type="text" id="compIndustry" placeholder="e.g., Cloud &amp; Enterprise Software">
+                </div>
+                <div class="form-group">
+                    <label for="compHq">Headquarters</label>
+                    <input type="text" id="compHq" placeholder="e.g., Bengaluru, India">
+                </div>
+                <div class="form-group">
+                    <label for="compWebsite">Website URL</label>
+                    <input type="text" id="compWebsite" placeholder="https://www.company.com">
+                </div>
+                <div class="form-group">
+                    <label for="compColor">Brand Badge Color</label>
+                    <input type="color" id="compColor" value="#1e3a8a">
+                </div>
+                <div class="form-group">
+                    <label for="compDesc">Description</label>
+                    <textarea id="compDesc" rows="3" placeholder="Short overview of hiring process or company profile..."></textarea>
+                </div>
+                <div class="form-actions">
+                    <button type="button" class="btn btn-secondary" id="cancelCompanyModalBtn">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Save Company</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Toast Notification Container -->
+    <div id="toastContainer" class="toast-container" aria-live="polite"></div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-inner">
+            <span><strong>PlacementPrep</strong> &mdash; Campus Interview Experience Sharing &amp; Preparation Platform</span>
+            <span>Built with Spring Boot, MySQL &amp; Modern Web Standards</span>
+        </div>
+    </footer>
+
+    <script src="/js/app.js"></script>
+</body>
+</html>
